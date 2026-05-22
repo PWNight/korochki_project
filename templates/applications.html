@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Мои заявки на обучение</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Курс</th>
+            <th>Дата начала</th>
+            <th>Оплата</th>
+            <th>Статус</th>
+            <th>Отзыв</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in apps %}
+        <tr>
+            <td data-label="Курс">{{ app.course_name }}</td>
+            <td data-label="Дата начала">{{ app.start_date }}</td>
+            <td data-label="Оплата">{{ app.payment_method }}</td>
+            <td data-label="Статус"><strong>{{ app.status }}</strong></td>
+            <td data-label="Отзыв">
+                {% if app.status == 'Обучение завершено' %}
+                    {% if app.review %}
+                        <i>{{ app.review }}</i>
+                    {% else %}
+                        <form method="POST" style="display:flex; gap:5px;">
+                            <input type="hidden" name="app_id" value="{{ app.id }}">
+                            <input type="text" name="review" placeholder="Ваш отзыв" class="form-control" required style="padding:5px;">
+                            <button type="submit" class="btn" style="width:auto; padding:5px 10px;">Оставить</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <span style="color:#aaa;">Доступно после завершения</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

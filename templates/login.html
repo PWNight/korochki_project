@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>Вход в систему</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Логин</label>
+            <input type="text" name="username" class="form-control" required autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn">Войти</button>
+    </form>
+    <p style="margin-top:15px; text-align:center;">
+        <a href="{{ url_for('register') }}">Еще не зарегистрированы? Регистрация</a>
+    </p>
+</div>
+{% endblock %}

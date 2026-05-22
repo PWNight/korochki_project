@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Панель администратора</h2>
+
+<div style="margin-bottom: 20px; background: white; padding: 15px; border-radius: 5px;">
+    <form method="GET" action="{{ url_for('admin_panel') }}">
+        <label><b>Фильтр по статусу:</b></label>
+        <select name="status_filter" onchange="this.form.submit()" class="form-control" style="width: auto; display: inline-block; margin-left:10px;">
+            <option value="">Все заявки</option>
+            <option value="Новая" {% if current_filter == 'Новая' %}selected{% endif %}>Новая</option>
+            <option value="Идет обучение" {% if current_filter == 'Идет обучение' %}selected{% endif %}>Идет обучение</option>
+            <option value="Обучение завершено" {% if current_filter == 'Обучение завершено' %}selected{% endif %}>Обучение завершено</option>
+        </select>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ФИО студента</th>
+            <th>Телефон</th>
+            <th>Курс</th>
+            <th>Текущий статус</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in apps %}
+        <tr>
+            <td data-label="ФИО">{{ app.fio }}</td>
+            <td data-label="Телефон">{{ app.phone }}</td>
+            <td data-label="Курс">{{ app.course_name }}</td>
+            <td data-label="Статус">{{ app.status }}</td>
+            <td data-label="Действие">
+                <form method="POST" style="display: inline-block;">
+                    <input type="hidden" name="update_status" value="1">
+                    <input type="hidden" name="app_id" value="{{ app.id }}">
+                    <select name="status" class="form-control" style="width: auto; display: inline-block; padding:5px;" onchange="this.form.submit()">
+                        <option value="Новая" {% if app.status == 'Новая' %}selected{% endif %}>Новая</option>
+                        <option value="Идет обучение" {% if app.status == 'Идет обучение' %}selected{% endif %}>Идет обучение</option>
+                        <option value="Обучение завершено" {% if app.status == 'Обучение завершено' %}selected{% endif %}>Обучение завершено</option>
+                    </select>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
